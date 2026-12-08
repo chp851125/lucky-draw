@@ -40,12 +40,6 @@ body {
   text-shadow: 0 3px 0 var(--cream);
 }
 
-.fruits {
-  margin: 0;
-  font-size: clamp(2rem, 9vw, 3rem);
-  letter-spacing: 0.2em;
-}
-
 .status {
   margin: 0;
   padding: 0.4rem 1.2rem;
@@ -236,33 +230,6 @@ textarea:focus,
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
-}
-
-.gacha-globe {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-content: flex-end;
-  gap: 4px;
-  width: 11rem;
-  height: 9rem;
-  padding: 0.6rem;
-  border: 4px solid var(--strawberry-deep);
-  border-radius: 50% 50% 1.5rem 1.5rem;
-  background: #fff8ee;
-}
-
-.capsule {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  border: 2px solid #fff;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
-}
-
-.gacha.shaking .gacha-globe {
-  animation: shake 0.3s infinite;
 }
 
 @keyframes shake {
@@ -298,12 +265,6 @@ textarea:focus,
   color: #fff;
   font-size: 1rem;
   cursor: default;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gacha.shaking .gacha-globe {
-    animation: none;
-  }
 }
 
 .cat {
@@ -346,7 +307,7 @@ body {
 
 .decor span {
   position: absolute;
-  opacity: 0.35;
+  opacity: 0.22;
   animation: drift ease-in-out infinite;
 }
 
@@ -367,7 +328,8 @@ body {
   gap: 2rem;
 }
 
-.cat.flip { transform: scaleX(-1); animation-delay: -1.2s; }
+.cat.flip { transform: scaleX(-1); }
+.foot .cat.flip { animation: none; }
 .hero .cat { width: 7.5rem; }
 .title { animation: wiggle 3s ease-in-out infinite; }
 
@@ -402,9 +364,14 @@ body {
 }
 
 .foot {
-  font-size: 1.6rem;
-  letter-spacing: 0.4em;
-  opacity: 0.7;
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+.foot .cat {
+  width: 3rem;
+  animation: none;
 }
 
 .ball { animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
@@ -421,17 +388,117 @@ body {
 @media (min-width: 900px) {
   .home { padding: 2rem 3rem; }
   .layout { grid-template-columns: minmax(20rem, 26rem) 1fr; }
-  .card { padding: 1.8rem; }
-  .main-card { min-height: 38rem; }
+  .card { padding: 1.2rem 1.6rem; }
   .tab { font-size: 1.15rem; padding: 0.8rem; }
   .balls { min-height: 4rem; }
   .ball { font-size: 1.2rem; }
   .ball.big { font-size: 2.2rem; }
   .wheel-wrap { width: min(100%, 40rem, calc(100vh - 20rem)); margin-top: 1.8rem; }
-  .gacha-globe { width: 17rem; height: 14rem; gap: 6px; }
-  .capsule { width: 3rem; height: 3rem; }
   .poke-grid { grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); }
   .poke { min-height: 5rem; font-size: 2rem; }
   .poke.open { font-size: 1.3rem; }
-  .gacha svg { width: 100px; height: auto; }
+  }
+
+/* ===== 多名 ===== */
+.card > .btn { flex: 0 0 auto; }
+
+.multi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.stepper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+}
+
+.stepper-ctl {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.stepper-ctl button {
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 2px solid var(--strawberry-deep);
+  border-radius: 50%;
+  background: var(--strawberry);
+  box-shadow: 0 3px 0 var(--strawberry-deep);
+  color: #fff;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stepper-ctl button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.stepper-ctl input {
+  width: 5rem;
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  padding: 0.3rem;
+}
+
+.multi-result { align-content: center; min-height: 5rem; }
+
+.btn.cta {
+  flex: 0 0 auto;
+  min-width: min(100%, 14rem);
+  padding: 0.8rem 2rem;
+  background: linear-gradient(180deg, #ffa3bb, var(--strawberry-deep));
+  box-shadow: 0 5px 0 #c24a6f;
+  font-size: 1.3rem;
+}
+
+.btn.cta:active { transform: translateY(3px); box-shadow: 0 2px 0 #c24a6f; }
+
+/* ===== 扭蛋機 ===== */
+.gacha-machine {
+  height: min(20rem, calc(100dvh - 30rem));
+  min-height: 11rem;
+  width: auto;
+  filter: drop-shadow(0 8px 0 rgba(232, 93, 133, 0.2));
+}
+
+.gacha-knob { transform-box: fill-box; transform-origin: center; }
+.gacha.shaking .gacha-machine { animation: shake 0.3s infinite; transform-origin: 50% 100%; }
+.gacha.shaking .gacha-knob { animation: spin 0.9s linear; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gacha.shaking .gacha-machine, .gacha.shaking .gacha-knob { animation: none; }
+}
+
+/* ===== RWD：桌面一頁收完，不用捲動 ===== */
+@media (max-width: 899px) {
+  .home { padding: 0.8rem; gap: 0.7rem; }
+  .hero { gap: 0.8rem; }
+  .hero .cat { width: 3.6rem; }
+  .title { font-size: 1.7rem; }
+  .card { padding: 0.9rem; gap: 0.7rem; }
+  .gacha-machine { height: 13rem; }
+  textarea { min-height: 6rem; resize: vertical; }
+  .foot .cat { width: 2.2rem; }
+  .foot { gap: 0.3rem; }
+}
+
+@media (min-width: 900px) {
+  .home { height: 100dvh; padding: 0.8rem 2rem; gap: 0.6rem; overflow: hidden; }
+  .hero .cat { width: 4.6rem; }
+  .title { font-size: 2.4rem; }
+  .layout { flex: 1; min-height: 0; align-items: stretch; grid-template-rows: minmax(0, 1fr); }
+  .card { min-height: 0; max-height: 100%; overflow-y: auto; gap: 0.8rem; }
+  .side textarea { flex: 1; resize: none; }
+  .foot .cat { width: 2.8rem; }
+  .wheel-wrap { width: min(100%, 40rem, calc(100dvh - 24rem)); margin-top: 1.6rem; }
+  .gacha-machine { height: min(22rem, calc(100dvh - 28rem)); }
+  .tab { font-size: 1.05rem; padding: 0.6rem; }
 }
