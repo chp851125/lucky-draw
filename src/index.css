@@ -1,0 +1,56 @@
+:root {
+  --strawberry: #ff8fab;
+  --strawberry-deep: #e85d85;
+  --cream: #fff8ee;
+  --leaf: #8fcf9e;
+  --leaf-deep: #4f9d69;
+  --peach: #ffd6c0;
+  --text: #5a3a44;
+
+  font-family: system-ui, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  color: var(--text);
+  background: var(--cream);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--cream) 0%, var(--peach) 100%);
+}
+
+.home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  color: var(--strawberry-deep);
+  text-shadow: 0 3px 0 var(--cream);
+}
+
+.fruits {
+  margin: 0;
+  font-size: clamp(2rem, 9vw, 3rem);
+  letter-spacing: 0.2em;
+}
+
+.status {
+  margin: 0;
+  padding: 0.4rem 1.2rem;
+  border-radius: 999px;
+  background: var(--leaf);
+  color: #fff;
+  font-weight: 700;
+}
