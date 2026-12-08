@@ -20,6 +20,12 @@ export const CATS: CatStyle[] = [
   { fur: '#e9c8a0', ear: '#f6e2c8', eye: '#5a3a44', mood: 'tongue', stripes: true },
   { fur: '#ffffff', ear: '#ffd6c0', eye: '#5a3a44', mood: 'happy' },
   { fur: '#35303a', ear: '#5a4a55', eye: '#ffe08a', mood: 'normal', line: '#fff8ee' },
+  { fur: '#ff6b6b', ear: '#ffb3b3', eye: '#5a3a44', mood: 'happy' },
+  { fur: '#ffe066', ear: '#fff1a8', eye: '#5a3a44', mood: 'wink', stripes: true },
+  { fur: '#8fd3f4', ear: '#cdeefb', eye: '#5a3a44', mood: 'heart' },
+  { fur: '#a8e6a1', ear: '#d6f5d2', eye: '#5a3a44', mood: 'tongue' },
+  { fur: '#c9a7ec', ear: '#e6d6f7', eye: '#5a3a44', mood: 'surprised', stripes: true },
+  { fur: '#ff9ecb', ear: '#ffd3e8', eye: '#5a3a44', mood: 'sleepy' },
 ]
 
 /** 標題用：白貓、黑貓 */
