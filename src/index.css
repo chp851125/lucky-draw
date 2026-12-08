@@ -123,3 +123,58 @@ textarea:focus,
 .status.error {
   background: var(--strawberry-deep);
 }
+
+.balls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+}
+
+.ball {
+  min-width: 2.8rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+  background: var(--strawberry);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--strawberry-deep);
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--leaf-deep);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn.ghost {
+  flex: 0 0 auto;
+  background: var(--cream);
+  color: var(--text);
+  border: 2px solid var(--peach);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.count {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  text-align: left;
+  font-weight: 700;
+}

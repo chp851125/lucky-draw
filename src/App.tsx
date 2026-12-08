@@ -6,12 +6,37 @@ import {
   type RosterInput,
   type RosterMode,
 } from './lib/roster'
+import { createBingoOrder, drawMany } from './lib/draw'
 
 function App() {
   const [input, setInput] = useState<RosterInput>(loadInput)
   const result = useMemo(() => parseRoster(input), [input])
 
   useEffect(() => saveInput(input), [input])
+
+  const [drawMode, setDrawMode] = useState<'bingo' | 'multi'>('bingo')
+  // 狀態綁定名單內容：名單改變後，舊的開號順序與結果自動作廢
+  const rosterKey = result.ok ? result.names.join('\n') : ''
+  const [bingoState, setBingo] = useState<{
+    key: string
+    order: string[]
+    opened: number
+  } | null>(null)
+  const [winnerState, setWinners] = useState<{ key: string; list: string[] } | null>(null)
+  const [count, setCount] = useState('3')
+  const bingo = bingoState?.key === rosterKey ? bingoState : null
+  const winners = winnerState?.key === rosterKey ? winnerState.list : []
+
+  const openNext = () => {
+    if (!result.ok) return
+    setBingo((b) => {
+      const cur =
+        b?.key === rosterKey
+          ? b
+          : { key: rosterKey, order: createBingoOrder(result.names), opened: 0 }
+      return cur.opened < cur.order.length ? { ...cur, opened: cur.opened + 1 } : cur
+    })
+  }
 
   const update = (patch: Partial<RosterInput>) =>
     setInput((prev) => ({ ...prev, ...patch }))
@@ -82,6 +107,76 @@ function App() {
           <p className="status error">{result.error}</p>
         )}
       </section>
+
+      {result.ok && (
+        <section className="card" aria-label="抽獎">
+          <div className="tabs" role="tablist">
+            <button
+              role="tab"
+              aria-selected={drawMode === 'bingo'}
+              className={drawMode === 'bingo' ? 'tab active' : 'tab'}
+              onClick={() => setDrawMode('bingo')}
+            >
+              🎱 賓果開號
+            </button>
+            <button
+              role="tab"
+              aria-selected={drawMode === 'multi'}
+              className={drawMode === 'multi' ? 'tab active' : 'tab'}
+              onClick={() => setDrawMode('multi')}
+            >
+              🎁 一次抽多名
+            </button>
+          </div>
+
+          {drawMode === 'bingo' ? (
+            <>
+              <div className="balls">
+                {bingo?.order.slice(0, bingo.opened).map((n, i) => (
+                  <span key={i} className="ball">{n}</span>
+                ))}
+              </div>
+              <div className="actions">
+                <button
+                  className="btn"
+                  onClick={openNext}
+                  disabled={!!bingo && bingo.opened >= bingo.order.length}
+                >
+                  {bingo && bingo.opened >= bingo.order.length ? '已全部開完' : '🎱 開下一號'}
+                </button>
+                <button className="btn ghost" onClick={() => setBingo(null)}>
+                  重來
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <label className="count">
+                抽出人數
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  max={result.names.length}
+                  value={count}
+                  onChange={(e) => setCount(e.target.value)}
+                />
+              </label>
+              <div className="balls">
+                {winners.map((n) => (
+                  <span key={n} className="ball">{n}</span>
+                ))}
+              </div>
+              <button
+                className="btn"
+                onClick={() => setWinners({ key: rosterKey, list: drawMany(result.names, Number(count)) })}
+              >
+                🎁 開抽！
+              </button>
+            </>
+          )}
+        </section>
+      )}
     </main>
   )
 }
