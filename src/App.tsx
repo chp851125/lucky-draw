@@ -10,7 +10,7 @@ import { createBingoOrder, drawMany } from './lib/draw'
 import Wheel from './components/Wheel'
 import Gacha from './components/Gacha'
 import Poke from './components/Poke'
-import Cat from './components/Cat'
+import Cat, { CATS } from './components/Cat'
 import Decor from './components/Decor'
 
 type DrawMode = 'bingo' | 'multi' | 'wheel' | 'gacha' | 'poke'
@@ -20,7 +20,7 @@ const drawTabs: { mode: DrawMode; label: string }[] = [
   { mode: 'multi', label: '🎁 多名' },
   { mode: 'wheel', label: '🎡 轉盤' },
   { mode: 'gacha', label: '🥚 扭蛋' },
-  { mode: 'poke', label: '🍓 戳戳' },
+  { mode: 'poke', label: '🎈 戳戳' },
 ]
 
 function App() {
@@ -53,6 +53,10 @@ function App() {
     })
   }
 
+  const n = result.ok ? result.names.length : 1
+  const num = Math.min(n, Math.max(1, Math.floor(Number(count)) || 1))
+  const step = (d: number) => setCount(String(Math.min(n, Math.max(1, num + d))))
+
   const update = (patch: Partial<RosterInput>) =>
     setInput((prev) => ({ ...prev, ...patch }))
 
@@ -65,19 +69,14 @@ function App() {
     <main className="home">
       <Decor />
       <header className="hero">
-        <Cat />
-        <div>
-          <h1 className="title">✨ 可愛抽獎 ✨</h1>
-          <p className="fruits" aria-hidden="true">
-            🍓 🍑 🍋 🍇 🍊
-          </p>
-        </div>
-        <Cat flip />
+        <Cat style={1} />
+        <h1 className="title">✨ 可愛抽獎 ✨</h1>
+        <Cat style={2} flip />
       </header>
 
       <div className="layout">
       <section className="card side" aria-label="名單輸入">
-        <h2 className="card-title">🍓 抽獎名單</h2>
+        <h2 className="card-title">📋 抽獎名單</h2>
         <div className="tabs" role="tablist">
           {tabs.map((t) => (
             <button
@@ -115,7 +114,7 @@ function App() {
           </div>
         ) : (
           <textarea
-            rows={12}
+            rows={5}
             placeholder={'一行一個名字\n也可以用逗號分隔'}
             value={input.text}
             onChange={(e) => update({ text: e.target.value })}
@@ -174,41 +173,56 @@ function App() {
             </>
           )}
           {drawMode === 'multi' && (
-            <>
-              <label className="count">
-                抽出人數
-                <input
-                  type="number"
-                  inputMode="numeric"
-                  min={1}
-                  max={result.names.length}
-                  value={count}
-                  onChange={(e) => setCount(e.target.value)}
-                />
-              </label>
-              <div className="balls">
-                {winners.map((n) => (
-                  <span key={n} className="ball">{n}</span>
+            <div className="multi">
+              <div className="stepper">
+                <span className="stepper-label">抽出人數</span>
+                <div className="stepper-ctl">
+                  <button type="button" aria-label="減少" onClick={() => step(-1)} disabled={num <= 1}>
+                    −
+                  </button>
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    min={1}
+                    max={n}
+                    value={count}
+                    aria-label="抽出人數"
+                    onChange={(e) => setCount(e.target.value)}
+                  />
+                  <button type="button" aria-label="增加" onClick={() => step(1)} disabled={num >= n}>
+                    ＋
+                  </button>
+                </div>
+                <span className="hint">最多 {n} 位</span>
+              </div>
+              <div className="balls multi-result" aria-live="polite">
+                {winners.length === 0 && <span className="hint">按下按鈕，看看誰中獎 🎉</span>}
+                {winners.map((w) => (
+                  <span key={w} className="ball big">{w}</span>
                 ))}
               </div>
               <button
-                className="btn"
-                onClick={() => setWinners({ key: rosterKey, list: drawMany(result.names, Number(count)) })}
+                className="btn cta"
+                onClick={() => setWinners({ key: rosterKey, list: drawMany(result.names, num) })}
               >
                 🎁 開抽！
               </button>
-            </>
+            </div>
           )}
         </section>
       )}
       {!result.ok && (
         <section className="card main-card empty" aria-label="提示">
-          <Cat />
+          <Cat style={4} />
           <p>先在左邊輸入名單，貓咪就會幫你抽獎喔 🐾</p>
         </section>
       )}
       </div>
-      <footer className="foot" aria-hidden="true">🐾 🍓 🐾 🍋 🐾 🍇 🐾</footer>
+      <footer className="foot" aria-hidden="true">
+        {CATS.map((_, i) => (
+          <Cat key={i} style={i} flip={i % 2 === 1} />
+        ))}
+      </footer>
     </main>
   )
 }

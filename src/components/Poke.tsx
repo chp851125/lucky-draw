@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { shuffle } from '../lib/random'
 
-const FRUITS = ['🍓', '🍑', '🍋', '🍇', '🍊']
+const FRUITS = ['🍓', '🍒', '🥝', '🍓', '🍌', '🍈', '🍓', '🍉', '🍍', '🍓', '🍐', '🫐', '🍑', '🥭']
 export const MAX_POKE = 100
 
 export default function Poke({ names }: { names: string[] }) {
