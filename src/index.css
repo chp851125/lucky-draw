@@ -587,3 +587,62 @@ body {
 }
 
 .split-side .result-slot.many .ball.big { font-size: 1.1rem; padding: 0.3rem 0.8rem; }
+
+/* ===== 第 10 階段：禁止反白、老虎機 ===== */
+body { -webkit-user-select: none; user-select: none; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+
+.slot { position: relative; width: min(100%, 20rem); margin: 0.5rem auto 0; }
+.slot-ears { display: block; width: 80%; margin: 0 auto -3px; }
+.slot-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 1.2rem 1rem 1.4rem;
+  border: 3.5px solid var(--text);
+  border-radius: 1.6rem;
+  background: var(--strawberry);
+  box-shadow: 0 6px 0 var(--strawberry-deep);
+}
+.slot-icons { display: flex; gap: 0.6rem; font-size: 2rem; line-height: 1.2; }
+.slot-icon { padding: 0.2rem 0.5rem; border-radius: 0.8rem; background: var(--cream); border: 2px solid var(--text); }
+.slot-window {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 4.5rem;
+  padding: 0.4rem 0.8rem;
+  border: 3px solid var(--text);
+  border-radius: 1rem;
+  background: #fff;
+  color: var(--strawberry-deep);
+  font-size: 1.8rem;
+  font-weight: 800;
+  word-break: break-all;
+}
+.slot-lever {
+  position: absolute;
+  right: -1.1rem;
+  top: 4.2rem;
+  width: 0.5rem;
+  height: 4.5rem;
+  border-radius: 999px;
+  background: var(--text);
+}
+.slot-lever span {
+  position: absolute;
+  top: -0.9rem;
+  left: 50%;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-left: -0.8rem;
+  border-radius: 50%;
+  background: #ffd166;
+  border: 3px solid var(--text);
+  transition: transform 0.2s;
+}
+.slot.spinning .slot-lever span { transform: translateY(3.4rem); }
+.slot.spinning .slot-window { animation: slot-blink 0.18s infinite; }
+@keyframes slot-blink { 50% { background: var(--cream); } }
+@media (prefers-reduced-motion: reduce) { .slot.spinning .slot-window { animation: none; } }

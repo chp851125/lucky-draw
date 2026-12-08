@@ -10,11 +10,12 @@ import { createBingoOrder, drawMany } from './lib/draw'
 import Wheel from './components/Wheel'
 import Gacha from './components/Gacha'
 import Poke from './components/Poke'
+import Slot from './components/Slot'
 import NumberField from './components/NumberField'
 import Cat, { CATS, WHITE_CAT, BLACK_CAT } from './components/Cat'
 import Decor from './components/Decor'
 
-type DrawMode = 'bingo' | 'multi' | 'wheel' | 'gacha' | 'poke'
+type DrawMode = 'bingo' | 'multi' | 'wheel' | 'gacha' | 'poke' | 'slot'
 
 const drawTabs: { mode: DrawMode; label: string }[] = [
   { mode: 'bingo', label: '🎱 賓果' },
@@ -22,6 +23,7 @@ const drawTabs: { mode: DrawMode; label: string }[] = [
   { mode: 'wheel', label: '🎡 轉盤' },
   { mode: 'gacha', label: '🥚 扭蛋' },
   { mode: 'poke', label: '🎈 戳戳' },
+  { mode: 'slot', label: '🎰 拉霸' },
 ]
 
 function App() {
@@ -185,6 +187,7 @@ function App() {
           {drawMode === 'wheel' && <Wheel key={rosterKey} names={result.names} onResults={onResults} />}
           {drawMode === 'gacha' && <Gacha key={rosterKey} names={result.names} onResults={onResults} />}
           {drawMode === 'poke' && <Poke key={rosterKey} names={result.names} onResults={onResults} />}
+          {drawMode === 'slot' && <Slot key={rosterKey} names={result.names} onResults={onResults} />}
           {drawMode === 'bingo' && (
             <>
               <div className="balls">
