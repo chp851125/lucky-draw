@@ -178,3 +178,130 @@ textarea:focus,
   text-align: left;
   font-weight: 700;
 }
+
+.tabs.wrap {
+  flex-wrap: wrap;
+}
+
+.tabs.wrap .tab {
+  flex: 1 1 28%;
+  padding: 0.5rem 0.3rem;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.ball.big {
+  font-size: 1.4rem;
+  padding: 0.6rem 1.4rem;
+}
+
+.ball.small {
+  min-width: 0;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.85rem;
+  background: var(--leaf);
+  box-shadow: 0 2px 0 var(--leaf-deep);
+}
+
+/* 轉盤 */
+.wheel-wrap {
+  position: relative;
+  width: min(100%, 18rem);
+  margin: 0.5rem auto 0;
+}
+
+.wheel {
+  width: 100%;
+  display: block;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px var(--strawberry-deep);
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: -1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  font-size: 1.8rem;
+  color: var(--strawberry-deep);
+}
+
+/* 扭蛋 */
+.gacha {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.gacha-globe {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-end;
+  gap: 4px;
+  width: 11rem;
+  height: 9rem;
+  padding: 0.6rem;
+  border: 4px solid var(--strawberry-deep);
+  border-radius: 50% 50% 1.5rem 1.5rem;
+  background: #fff8ee;
+}
+
+.capsule {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+.gacha.shaking .gacha-globe {
+  animation: shake 0.3s infinite;
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+/* 戳戳樂 */
+.poke-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.2rem, 1fr));
+  gap: 0.5rem;
+}
+
+.poke {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.6rem;
+  padding: 0.2rem;
+  border: 2px solid var(--strawberry-deep);
+  border-radius: 1rem;
+  background: var(--peach);
+  font: inherit;
+  font-size: 1.6rem;
+  font-weight: 700;
+  word-break: break-all;
+  cursor: pointer;
+}
+
+.poke.open {
+  background: var(--strawberry);
+  color: #fff;
+  font-size: 1rem;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gacha.shaking .gacha-globe {
+    animation: none;
+  }
+}

@@ -7,6 +7,19 @@ import {
   type RosterMode,
 } from './lib/roster'
 import { createBingoOrder, drawMany } from './lib/draw'
+import Wheel from './components/Wheel'
+import Gacha from './components/Gacha'
+import Poke from './components/Poke'
+
+type DrawMode = 'bingo' | 'multi' | 'wheel' | 'gacha' | 'poke'
+
+const drawTabs: { mode: DrawMode; label: string }[] = [
+  { mode: 'bingo', label: '🎱 賓果' },
+  { mode: 'multi', label: '🎁 多名' },
+  { mode: 'wheel', label: '🎡 轉盤' },
+  { mode: 'gacha', label: '🥚 扭蛋' },
+  { mode: 'poke', label: '🍓 戳戳' },
+]
 
 function App() {
   const [input, setInput] = useState<RosterInput>(loadInput)
@@ -14,7 +27,7 @@ function App() {
 
   useEffect(() => saveInput(input), [input])
 
-  const [drawMode, setDrawMode] = useState<'bingo' | 'multi'>('bingo')
+  const [drawMode, setDrawMode] = useState<DrawMode>('bingo')
   // 狀態綁定名單內容：名單改變後，舊的開號順序與結果自動作廢
   const rosterKey = result.ok ? result.names.join('\n') : ''
   const [bingoState, setBingo] = useState<{
@@ -110,26 +123,24 @@ function App() {
 
       {result.ok && (
         <section className="card" aria-label="抽獎">
-          <div className="tabs" role="tablist">
-            <button
-              role="tab"
-              aria-selected={drawMode === 'bingo'}
-              className={drawMode === 'bingo' ? 'tab active' : 'tab'}
-              onClick={() => setDrawMode('bingo')}
-            >
-              🎱 賓果開號
-            </button>
-            <button
-              role="tab"
-              aria-selected={drawMode === 'multi'}
-              className={drawMode === 'multi' ? 'tab active' : 'tab'}
-              onClick={() => setDrawMode('multi')}
-            >
-              🎁 一次抽多名
-            </button>
+          <div className="tabs wrap" role="tablist">
+            {drawTabs.map((t) => (
+              <button
+                key={t.mode}
+                role="tab"
+                aria-selected={drawMode === t.mode}
+                className={drawMode === t.mode ? 'tab active' : 'tab'}
+                onClick={() => setDrawMode(t.mode)}
+              >
+                {t.label}
+              </button>
+            ))}
           </div>
 
-          {drawMode === 'bingo' ? (
+          {drawMode === 'wheel' && <Wheel key={rosterKey} names={result.names} />}
+          {drawMode === 'gacha' && <Gacha key={rosterKey} names={result.names} />}
+          {drawMode === 'poke' && <Poke key={rosterKey} names={result.names} />}
+          {drawMode === 'bingo' && (
             <>
               <div className="balls">
                 {bingo?.order.slice(0, bingo.opened).map((n, i) => (
@@ -149,7 +160,8 @@ function App() {
                 </button>
               </div>
             </>
-          ) : (
+          )}
+          {drawMode === 'multi' && (
             <>
               <label className="count">
                 抽出人數
