@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { randomInt } from '../lib/random'
 import History from './History'
+import NumberField from './NumberField'
 
 const CAPSULES = ['#ff8fab', '#ffd166', '#8fcf9e', '#7ec8e3', '#c9a7ec', '#ffb86b']
 const INK = '#5a3a44'
@@ -69,22 +70,32 @@ function Machine({ count, lastColor }: { count: number; lastColor?: string }) {
   )
 }
 
-export default function Gacha({ names }: { names: string[] }) {
+export default function Gacha({ names, onResults }: { names: string[]; onResults: (l: string[]) => void }) {
   const [drawn, setDrawn] = useState<string[]>([])
+  const [batch, setBatch] = useState<string[]>([])
+  const [qty, setQty] = useState('1')
   const [shaking, setShaking] = useState(false)
   const timer = useRef<number | undefined>(undefined)
   const remaining = names.filter((n) => !drawn.includes(n))
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
+  useEffect(() => {
+    onResults(drawn)
+    return () => onResults([])
+  }, [drawn, onResults])
 
   const turn = () => {
     if (shaking || remaining.length === 0) return
-    const pick = remaining[randomInt(remaining.length)]
+    const k = Math.min(remaining.length, Math.max(1, Math.floor(Number(qty)) || 1))
+    const pool = [...remaining]
+    const picks: string[] = []
+    for (let i = 0; i < k; i++) picks.push(pool.splice(randomInt(pool.length), 1)[0])
     setShaking(true)
     timer.current = window.setTimeout(() => {
-      setDrawn((d) => [...d, pick])
+      setDrawn((d) => [...d, ...picks])
+      setBatch(picks)
       setShaking(false)
-    }, 900)
+    }, 600 + 300 * Math.min(k, 3))
   }
 
   const last = drawn[drawn.length - 1]
@@ -98,18 +109,22 @@ export default function Gacha({ names }: { names: string[] }) {
         </div>
       </div>
       <div className="split-side">
-        <div className="balls result-slot" aria-live="polite">
-          {last && !shaking ? (
-            <span className="ball big">🥚 {last}</span>
+        <div className={batch.length > 1 ? 'balls result-slot many' : 'balls result-slot'} aria-live="polite">
+          {last && !shaking && batch.length > 0 ? (
+            batch.map((b) => <span key={b} className="ball big">🥚 {b}</span>)
           ) : (
-            <span className="hint">轉動旋鈕，扭出一顆 🥚</span>
+            <span className="hint">設定顆數，轉動旋鈕扭蛋 🥚</span>
           )}
+        </div>
+        <div className="stepper">
+          <span className="stepper-label">一次轉幾顆</span>
+          <NumberField label="一次轉幾顆" value={qty} onChange={setQty} min={1} max={Math.max(1, remaining.length)} />
         </div>
         <div className="actions">
           <button className="btn" onClick={turn} disabled={shaking || remaining.length === 0}>
-            {remaining.length === 0 ? '扭蛋扭完了' : shaking ? '喀啦喀啦…' : '🥚 扭一顆'}
+            {remaining.length === 0 ? '扭蛋扭完了' : shaking ? '喀啦喀啦…' : '🥚 扭蛋'}
           </button>
-          <button className="btn ghost" onClick={() => setDrawn([])} disabled={shaking}>
+          <button className="btn ghost" onClick={() => { setDrawn([]); setBatch([]) }} disabled={shaking}>
             重來
           </button>
         </div>

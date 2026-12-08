@@ -567,3 +567,23 @@ body {
   .history ol { max-height: calc(100dvh - 30rem); min-height: 3rem; }
   .split-side .ball.big { font-size: 1.8rem; }
 }
+
+/* ===== 第 9 階段：左欄中獎名單、隱藏捲軸、轉盤縮小 ===== */
+.side-col { display: flex; flex-direction: column; gap: 1rem; min-height: 0; }
+.winners { gap: 0.5rem; text-align: left; }
+.winner-list { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; overflow-y: auto; max-height: 9rem; }
+.winner-list li { padding: 0.15rem 0.8rem; border-radius: 999px; background: var(--leaf); color: #fff; font-weight: 700; }
+.side-col .side { flex: 0 0 auto; }
+.side-col .winners { flex: 1 1 auto; min-height: 6rem; }
+
+.card, .winner-list, .history ol { scrollbar-width: none; }
+.card::-webkit-scrollbar, .winner-list::-webkit-scrollbar, .history ol::-webkit-scrollbar { display: none; }
+.main-card { cursor: grab; }
+.main-card:active { cursor: grabbing; }
+
+@media (min-width: 700px) {
+  .split-visual .wheel-wrap { width: min(100%, calc(100dvh - 27rem)); min-width: 12rem; }
+  .split-visual .gacha-machine { height: min(24rem, calc(100dvh - 22rem)); }
+}
+
+.split-side .result-slot.many .ball.big { font-size: 1.1rem; padding: 0.3rem 0.8rem; }

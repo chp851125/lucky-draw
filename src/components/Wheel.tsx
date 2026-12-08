@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { randomInt } from '../lib/random'
 import History from './History'
 
@@ -17,12 +17,16 @@ function slicePath(i: number, n: number): string {
   return `M100 100 L${x1} ${y1} A96 96 0 0 1 ${x2} ${y2} Z`
 }
 
-export default function Wheel({ names }: { names: string[] }) {
+export default function Wheel({ names, onResults }: { names: string[]; onResults: (l: string[]) => void }) {
   const [rotation, setRotation] = useState(0)
   const [spinning, setSpinning] = useState(false)
   const [winner, setWinner] = useState<string | null>(null)
   const [pending, setPending] = useState<string | null>(null)
   const [history, setHistory] = useState<string[]>([])
+  useEffect(() => {
+    onResults(history)
+    return () => onResults([])
+  }, [history, onResults])
   const n = names.length
   const seg = 360 / n
   // 依人數調整字級；弧長越短字越小，確保每一格都有字

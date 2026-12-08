@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import {
   loadInput,
   parseRoster,
@@ -42,6 +42,33 @@ function App() {
   const [count, setCount] = useState('3')
   const bingo = bingoState?.key === rosterKey ? bingoState : null
   const winners = winnerState?.key === rosterKey ? winnerState.list : []
+  const [reported, setReported] = useState<string[]>([])
+  const onResults = useCallback((l: string[]) => setReported(l), [])
+  // 本次中獎名單：依目前玩法彙整，由小到大排序（數字照數值、文字照筆畫/字母）
+  const current =
+    drawMode === 'bingo'
+      ? (bingo?.order.slice(0, bingo.opened) ?? [])
+      : drawMode === 'multi'
+        ? winners
+        : reported
+  const sortedWinners = useMemo(
+    () => [...current].sort((a, b) => a.localeCompare(b, 'zh-Hant', { numeric: true })),
+    [current],
+  )
+
+  // 隱藏捲軸，但保留滾輪與滑鼠拖曳上下捲動
+  const drag = useRef<{ y: number; top: number; el: HTMLElement } | null>(null)
+  const onDown = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return
+    if ((e.target as HTMLElement).closest('button, input, textarea, a')) return
+    drag.current = { y: e.clientY, top: e.currentTarget.scrollTop, el: e.currentTarget }
+  }
+  const onMove = (e: PointerEvent<HTMLElement>) => {
+    const d = drag.current
+    if (d) d.el.scrollTop = d.top - (e.clientY - d.y)
+  }
+  const onUp = () => { drag.current = null }
+  const dragProps = { onPointerDown: onDown, onPointerMove: onMove, onPointerUp: onUp, onPointerLeave: onUp }
 
   const openNext = () => {
     if (!result.ok) return
@@ -75,6 +102,7 @@ function App() {
       </header>
 
       <div className="layout">
+      <div className="side-col">
       <section className="card side" aria-label="名單輸入">
         <h2 className="card-title">📋 抽獎名單</h2>
         <div className="tabs" role="tablist">
@@ -120,9 +148,25 @@ function App() {
           <p className="status error">{result.error}</p>
         )}
       </section>
+      {result.ok && (
+        <section className="card winners" aria-label="中獎名單">
+          <h2 className="card-title">🏆 本次中獎（{sortedWinners.length}）</h2>
+          {sortedWinners.length === 0 ? (
+            <p className="hint">還沒有人中獎</p>
+          ) : (
+            <ul className="winner-list" aria-live="polite">
+              {sortedWinners.map((w) => (
+                <li key={w}>{w}</li>
+              ))}
+            </ul>
+          )}
+          <p className="hint">由小到大排序</p>
+        </section>
+      )}
+      </div>
 
       {result.ok && (
-        <section className="card main-card" aria-label="抽獎">
+        <section className="card main-card" aria-label="抽獎" {...dragProps}>
           <h2 className="card-title">🎀 開始抽獎</h2>
           <div className="tabs wrap" role="tablist">
             {drawTabs.map((t) => (
@@ -138,9 +182,9 @@ function App() {
             ))}
           </div>
 
-          {drawMode === 'wheel' && <Wheel key={rosterKey} names={result.names} />}
-          {drawMode === 'gacha' && <Gacha key={rosterKey} names={result.names} />}
-          {drawMode === 'poke' && <Poke key={rosterKey} names={result.names} />}
+          {drawMode === 'wheel' && <Wheel key={rosterKey} names={result.names} onResults={onResults} />}
+          {drawMode === 'gacha' && <Gacha key={rosterKey} names={result.names} onResults={onResults} />}
+          {drawMode === 'poke' && <Poke key={rosterKey} names={result.names} onResults={onResults} />}
           {drawMode === 'bingo' && (
             <>
               <div className="balls">

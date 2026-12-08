@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { shuffle } from '../lib/random'
 
 // 只用較舊的 Emoji，避免舊系統顯示成方框
@@ -12,10 +12,16 @@ const TREATS = [
 const pickIcons = (n: number) => [...shuffle(FRUITS), ...shuffle(TREATS)].slice(0, n)
 export const MAX_POKE = 100
 
-export default function Poke({ names }: { names: string[] }) {
+export default function Poke({ names, onResults }: { names: string[]; onResults: (l: string[]) => void }) {
   const [tiles, setTiles] = useState(() => shuffle(names))
   const [icons, setIcons] = useState(() => pickIcons(names.length))
   const [opened, setOpened] = useState<ReadonlySet<number>>(new Set())
+
+  const list = useMemo(() => [...opened].map((i) => tiles[i]), [opened, tiles])
+  useEffect(() => {
+    onResults(list)
+    return () => onResults([])
+  }, [list, onResults])
 
   if (names.length > MAX_POKE) {
     return <p className="hint">戳戳樂最多 {MAX_POKE} 位，請改用其他玩法</p>
