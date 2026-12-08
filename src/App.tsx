@@ -222,12 +222,17 @@ function App() {
                   <span key={w} className="ball big">{w}</span>
                 ))}
               </div>
-              <button
-                className="btn cta"
-                onClick={() => setWinners({ key: rosterKey, list: drawMany(result.names, num) })}
-              >
-                🎁 開抽！
-              </button>
+              <div className="actions">
+                <button
+                  className="btn cta"
+                  onClick={() => setWinners({ key: rosterKey, list: drawMany(result.names, num) })}
+                >
+                  🎁 開抽！
+                </button>
+                <button className="btn ghost" onClick={() => setWinners(null)}>
+                  重來
+                </button>
+              </div>
             </div>
           )}
         </section>
