@@ -88,7 +88,7 @@ body {
   gap: 1rem;
 }
 
-.range label {
+.range .field {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -270,11 +270,12 @@ textarea:focus,
 .cat {
   width: 6rem;
   height: auto;
-  animation: cat-bob 2.4s ease-in-out infinite;
+  animation: cat-hop 1.8s ease-in-out infinite;
 }
 
-@keyframes cat-bob {
-  50% { transform: translateY(-6px); }
+@keyframes cat-hop {
+  0%, 100% { transform: scaleX(var(--sx, 1)) translateY(0); }
+  50% { transform: scaleX(var(--sx, 1)) translateY(-7px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -328,15 +329,10 @@ body {
   gap: 2rem;
 }
 
-.cat.flip { transform: scaleX(-1); }
+.cat.flip { --sx: -1; transform: scaleX(-1); }
+.hero .cat.flip { animation-delay: -0.9s; }
 .foot .cat.flip { animation: none; }
 .hero .cat { width: 7.5rem; }
-.title { animation: wiggle 3s ease-in-out infinite; }
-
-@keyframes wiggle {
-  0%, 100% { transform: rotate(-1.5deg); }
-  50% { transform: rotate(1.5deg); }
-}
 
 .layout {
   width: 100%;
@@ -417,36 +413,6 @@ body {
   font-weight: 700;
 }
 
-.stepper-ctl {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.stepper-ctl button {
-  width: 2.8rem;
-  height: 2.8rem;
-  border: 2px solid var(--strawberry-deep);
-  border-radius: 50%;
-  background: var(--strawberry);
-  box-shadow: 0 3px 0 var(--strawberry-deep);
-  color: #fff;
-  font: inherit;
-  font-size: 1.5rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.stepper-ctl button:disabled { opacity: 0.4; cursor: not-allowed; }
-
-.stepper-ctl input {
-  width: 5rem;
-  text-align: center;
-  font-size: 1.6rem;
-  font-weight: 700;
-  padding: 0.3rem;
-}
-
 .multi-result { align-content: center; min-height: 5rem; }
 
 .btn.cta {
@@ -501,4 +467,103 @@ body {
   .wheel-wrap { width: min(100%, 40rem, calc(100dvh - 24rem)); margin-top: 1.6rem; }
   .gacha-machine { height: min(22rem, calc(100dvh - 28rem)); }
   .tab { font-size: 1.05rem; padding: 0.6rem; }
+}
+
+/* ===== 數字輸入 ===== */
+.num-field { display: flex; align-items: center; gap: 0.4rem; width: 100%; }
+
+.num-field button {
+  flex: 0 0 auto;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 2px solid var(--strawberry-deep);
+  border-radius: 50%;
+  background: var(--strawberry);
+  box-shadow: 0 3px 0 var(--strawberry-deep);
+  color: #fff;
+  font: inherit;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.num-field button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--strawberry-deep); }
+.num-field button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.num-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.4rem 0.3rem;
+  border: 2px solid var(--strawberry);
+  border-radius: 999px;
+  background: var(--cream);
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--strawberry-deep);
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.num-field input::-webkit-outer-spin-button,
+.num-field input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+
+.stepper .num-field { width: auto; gap: 0.6rem; }
+.stepper .num-field input { flex: none; width: 5rem; font-size: 1.6rem; }
+.stepper .num-field button { width: 2.8rem; height: 2.8rem; font-size: 1.5rem; }
+
+/* ===== 賓果球 ===== */
+.ball.bingo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.6rem;
+  height: 3.6rem;
+  padding: 0 0.6rem;
+  background: radial-gradient(circle at 32% 28%, #ffc2d4 0, var(--strawberry) 45%, var(--strawberry-deep) 100%);
+  box-shadow: 0 3px 0 #c24a6f, inset 0 -3px 5px rgba(0, 0, 0, 0.08);
+}
+
+.ball-num {
+  display: grid;
+  place-items: center;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--strawberry-deep);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+/* ===== 左右分欄（轉盤、扭蛋） ===== */
+.split { display: grid; gap: 1rem; min-height: 0; }
+.split-visual { display: flex; flex-direction: column; align-items: center; min-height: 0; }
+.split-side { display: flex; flex-direction: column; gap: 0.8rem; min-height: 0; text-align: center; }
+.result-slot { min-height: 4rem; align-items: center; }
+.split-side .actions .btn { flex: 1; }
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-height: 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 1rem;
+  background: var(--cream);
+  text-align: left;
+}
+
+.history h3 { margin: 0; font-size: 1rem; color: var(--strawberry-deep); }
+.history ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; overflow-y: auto; max-height: 9rem; }
+.history li { display: flex; align-items: center; gap: 0.3rem; padding: 0.15rem 0.7rem 0.15rem 0.2rem; border-radius: 999px; background: var(--leaf); color: #fff; font-weight: 700; font-size: 0.95rem; }
+.history .order { display: grid; place-items: center; min-width: 1.4rem; height: 1.4rem; border-radius: 50%; background: #fff; color: var(--leaf-deep); font-size: 0.75rem; }
+
+@media (min-width: 700px) {
+  .split { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; flex: 1; }
+  .split-visual .wheel-wrap { width: min(100%, calc(100dvh - 21rem)); margin-top: 2rem; }
+  .split-visual .gacha-machine { height: min(26rem, calc(100dvh - 18rem)); }
+  .history ol { max-height: calc(100dvh - 30rem); min-height: 3rem; }
+  .split-side .ball.big { font-size: 1.8rem; }
 }

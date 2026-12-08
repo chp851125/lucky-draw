@@ -1,11 +1,20 @@
 import { useState } from 'react'
 import { shuffle } from '../lib/random'
 
-const FRUITS = ['🍓', '🍒', '🥝', '🍓', '🍌', '🍈', '🍓', '🍉', '🍍', '🍓', '🍐', '🫐', '🍑', '🥭']
+// 只用較舊的 Emoji，避免舊系統顯示成方框
+const FRUITS = ['🍓', '🍒', '🥝', '🍌', '🍈', '🍉', '🍍', '🍐', '🍎', '🍏', '🍊', '🍋', '🍇', '🍑', '🥥', '🥑', '🍅']
+const TREATS = [
+  '🍰', '🍩', '🍪', '🍫', '🍬', '🍭', '🍡', '🍦', '🍧', '🍨', '🍮', '🍯', '🥐', '🍞', '🥨', '🥞',
+  '🧀', '🍿', '🍙', '🍘', '🍕', '🍔', '🍟', '🌭', '🌮', '🥕', '🌽', '🍆', '🥦', '🍄', '🥔', '🍠',
+  '🥜', '🌰', '🍣', '🍤', '🍥', '🍢', '🥟', '🍜', '🍲', '🍱', '🥠', '🍵', '🧃',
+]
+/** 每格都不同：水果先上，不夠再用點心補（洗牌後輪流取用） */
+const pickIcons = (n: number) => [...shuffle(FRUITS), ...shuffle(TREATS)].slice(0, n)
 export const MAX_POKE = 100
 
 export default function Poke({ names }: { names: string[] }) {
   const [tiles, setTiles] = useState(() => shuffle(names))
+  const [icons, setIcons] = useState(() => pickIcons(names.length))
   const [opened, setOpened] = useState<ReadonlySet<number>>(new Set())
 
   if (names.length > MAX_POKE) {
@@ -15,6 +24,7 @@ export default function Poke({ names }: { names: string[] }) {
   const reset = () => {
     setOpened(new Set())
     setTiles(shuffle(names))
+    setIcons(pickIcons(names.length))
   }
 
   return (
@@ -30,7 +40,7 @@ export default function Poke({ names }: { names: string[] }) {
               aria-label={`第 ${i + 1} 格`}
               onClick={() => setOpened((s) => new Set(s).add(i))}
             >
-              {FRUITS[i % FRUITS.length]}
+              {icons[i % icons.length]}
             </button>
           ),
         )}

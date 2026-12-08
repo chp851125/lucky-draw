@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { randomInt } from '../lib/random'
+import History from './History'
 
 const COLORS = ['#ff8fab', '#ffd6c0', '#8fcf9e', '#ffe08a', '#c9a7ec']
 const SPIN_SECONDS = 4
@@ -21,6 +22,7 @@ export default function Wheel({ names }: { names: string[] }) {
   const [spinning, setSpinning] = useState(false)
   const [winner, setWinner] = useState<string | null>(null)
   const [pending, setPending] = useState<string | null>(null)
+  const [history, setHistory] = useState<string[]>([])
   const n = names.length
   const seg = 360 / n
   // 依人數調整字級；弧長越短字越小，確保每一格都有字
@@ -43,10 +45,18 @@ export default function Wheel({ names }: { names: string[] }) {
     if (!spinning) return
     setSpinning(false)
     setWinner(pending)
+    if (pending) setHistory((h) => [...h, pending])
+  }
+
+  const reset = () => {
+    if (spinning) return
+    setHistory([])
+    setWinner(null)
   }
 
   return (
-    <>
+    <div className="split">
+      <div className="split-visual">
       <div className="wheel-wrap">
         <div className="wheel-pointer" aria-hidden="true">▼</div>
         <svg
@@ -96,13 +106,22 @@ export default function Wheel({ names }: { names: string[] }) {
           <text x="100" y="100" textAnchor="middle" dominantBaseline="central" fontSize="13">🐾</text>
         </svg>
       </div>
-      {n > 60 && <p className="hint">人數很多，轉盤上的字會比較小，結果見下方</p>}
-      <div className="balls" aria-live="polite">
-        {winner && <span className="ball big">🎉 {winner}</span>}
+      {n > 60 && <p className="hint">人數很多，轉盤上的字會比較小，結果見右側</p>}
       </div>
-      <button className="btn" onClick={spin} disabled={spinning}>
-        {spinning ? '轉轉轉…' : '🎡 轉轉看'}
-      </button>
-    </>
+      <div className="split-side">
+        <div className="balls result-slot" aria-live="polite">
+          {winner ? <span className="ball big">🎉 {winner}</span> : <span className="hint">轉一下，看看誰中獎 🎉</span>}
+        </div>
+        <div className="actions">
+          <button className="btn" onClick={spin} disabled={spinning}>
+            {spinning ? '轉轉轉…' : '🎡 轉轉看'}
+          </button>
+          <button className="btn ghost" onClick={reset} disabled={spinning}>
+            重來
+          </button>
+        </div>
+        <History items={history} />
+      </div>
+    </div>
   )
 }
