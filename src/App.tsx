@@ -11,6 +11,7 @@ import Wheel from './components/Wheel'
 import Gacha from './components/Gacha'
 import Poke from './components/Poke'
 import Cat from './components/Cat'
+import Decor from './components/Decor'
 
 type DrawMode = 'bingo' | 'multi' | 'wheel' | 'gacha' | 'poke'
 
@@ -62,13 +63,21 @@ function App() {
 
   return (
     <main className="home">
-      <Cat />
-      <h1 className="title">可愛抽獎</h1>
-      <p className="fruits" aria-hidden="true">
-        🍓 🍑 🍋 🍇 🍊
-      </p>
+      <Decor />
+      <header className="hero">
+        <Cat />
+        <div>
+          <h1 className="title">✨ 可愛抽獎 ✨</h1>
+          <p className="fruits" aria-hidden="true">
+            🍓 🍑 🍋 🍇 🍊
+          </p>
+        </div>
+        <Cat flip />
+      </header>
 
-      <section className="card" aria-label="名單輸入">
+      <div className="layout">
+      <section className="card side" aria-label="名單輸入">
+        <h2 className="card-title">🍓 抽獎名單</h2>
         <div className="tabs" role="tablist">
           {tabs.map((t) => (
             <button
@@ -106,7 +115,7 @@ function App() {
           </div>
         ) : (
           <textarea
-            rows={7}
+            rows={12}
             placeholder={'一行一個名字\n也可以用逗號分隔'}
             value={input.text}
             onChange={(e) => update({ text: e.target.value })}
@@ -124,7 +133,8 @@ function App() {
       </section>
 
       {result.ok && (
-        <section className="card" aria-label="抽獎">
+        <section className="card main-card" aria-label="抽獎">
+          <h2 className="card-title">🎀 開始抽獎</h2>
           <div className="tabs wrap" role="tablist">
             {drawTabs.map((t) => (
               <button
@@ -191,6 +201,14 @@ function App() {
           )}
         </section>
       )}
+      {!result.ok && (
+        <section className="card main-card empty" aria-label="提示">
+          <Cat />
+          <p>先在左邊輸入名單，貓咪就會幫你抽獎喔 🐾</p>
+        </section>
+      )}
+      </div>
+      <footer className="foot" aria-hidden="true">🐾 🍓 🐾 🍋 🐾 🍇 🐾</footer>
     </main>
   )
 }

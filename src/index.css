@@ -319,3 +319,119 @@ textarea:focus,
 @media (prefers-reduced-motion: reduce) {
   .cat { animation: none; }
 }
+
+/* ===== 桌面大版面與可愛裝飾 ===== */
+body {
+  background:
+    radial-gradient(circle at 1.5rem 1.5rem, rgba(255, 143, 171, 0.18) 0.4rem, transparent 0.45rem) 0 0 / 3rem 3rem,
+    linear-gradient(180deg, var(--cream) 0%, var(--peach) 100%);
+  background-attachment: fixed;
+}
+
+.home {
+  position: relative;
+  justify-content: flex-start;
+  max-width: 96rem;
+  margin: 0 auto;
+  gap: 1.2rem;
+}
+
+.decor {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.decor span {
+  position: absolute;
+  opacity: 0.35;
+  animation: drift ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-14px) rotate(8deg); }
+}
+
+.hero, .layout, .foot {
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.cat.flip { transform: scaleX(-1); animation-delay: -1.2s; }
+.hero .cat { width: 7.5rem; }
+.title { animation: wiggle 3s ease-in-out infinite; }
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+.layout {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.card {
+  width: 100%;
+  border: 3px dashed var(--strawberry);
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--strawberry-deep);
+}
+
+.card.empty {
+  align-items: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.foot {
+  font-size: 1.6rem;
+  letter-spacing: 0.4em;
+  opacity: 0.7;
+}
+
+.ball { animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes pop { from { transform: scale(0.2); opacity: 0; } }
+
+.btn { font-size: 1.1rem; transition: transform 0.15s; }
+.btn:not(:disabled):hover { transform: translateY(-2px) rotate(-1deg) scale(1.03); }
+.tab { transition: transform 0.15s; }
+.tab:hover { transform: translateY(-2px); }
+
+.wheel { box-shadow: 0 0 0 8px var(--strawberry-deep), 0 0 0 14px #fff, 0 10px 24px rgba(232, 93, 133, 0.35); }
+.wheel-pointer { font-size: 3rem; top: -2.4rem; filter: drop-shadow(0 2px 0 #fff); }
+
+@media (min-width: 900px) {
+  .home { padding: 2rem 3rem; }
+  .layout { grid-template-columns: minmax(20rem, 26rem) 1fr; }
+  .card { padding: 1.8rem; }
+  .main-card { min-height: 38rem; }
+  .tab { font-size: 1.15rem; padding: 0.8rem; }
+  .balls { min-height: 4rem; }
+  .ball { font-size: 1.2rem; }
+  .ball.big { font-size: 2.2rem; }
+  .wheel-wrap { width: min(100%, 40rem, calc(100vh - 20rem)); margin-top: 1.8rem; }
+  .gacha-globe { width: 17rem; height: 14rem; gap: 6px; }
+  .capsule { width: 3rem; height: 3rem; }
+  .poke-grid { grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); }
+  .poke { min-height: 5rem; font-size: 2rem; }
+  .poke.open { font-size: 1.3rem; }
+  .gacha svg { width: 100px; height: auto; }
+}

@@ -1,7 +1,7 @@
 /** 原創簡單貓咪 SVG 吉祥物 */
-export default function Cat() {
+export default function Cat({ flip = false }: { flip?: boolean }) {
   return (
-    <svg className="cat" viewBox="0 0 120 100" role="img" aria-label="可愛貓咪">
+    <svg className={flip ? 'cat flip' : 'cat'} viewBox="0 0 120 100" role="img" aria-label="可愛貓咪">
       <path d="M22 44 L26 8 L52 28 Z" fill="#ffd6c0" stroke="#5a3a44" strokeWidth="3" strokeLinejoin="round" />
       <path d="M98 44 L94 8 L68 28 Z" fill="#ffd6c0" stroke="#5a3a44" strokeWidth="3" strokeLinejoin="round" />
       <path d="M29 36 L30 19 L42 28 Z" fill="#ff8fab" />
