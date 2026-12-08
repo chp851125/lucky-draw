@@ -10,6 +10,7 @@ import { createBingoOrder, drawMany } from './lib/draw'
 import Wheel from './components/Wheel'
 import Gacha from './components/Gacha'
 import Poke from './components/Poke'
+import Cat from './components/Cat'
 
 type DrawMode = 'bingo' | 'multi' | 'wheel' | 'gacha' | 'poke'
 
@@ -61,6 +62,7 @@ function App() {
 
   return (
     <main className="home">
+      <Cat />
       <h1 className="title">可愛抽獎</h1>
       <p className="fruits" aria-hidden="true">
         🍓 🍑 🍋 🍇 🍊
