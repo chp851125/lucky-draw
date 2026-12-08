@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { randomInt } from '../lib/random'
 
 const COLORS = ['#ff8fab', '#ffd6c0', '#8fcf9e', '#ffe08a', '#c9a7ec']
-const MAX_LABELS = 24
 const SPIN_SECONDS = 4
 
 function polar(angle: number, r: number): [number, number] {
@@ -24,6 +23,9 @@ export default function Wheel({ names }: { names: string[] }) {
   const [pending, setPending] = useState<string | null>(null)
   const n = names.length
   const seg = 360 / n
+  // 依人數調整字級；弧長越短字越小，確保每一格都有字
+  const fontSize = Math.max(3.2, Math.min(12, ((2 * Math.PI * 55) / n) * 0.62))
+  const maxChars = Math.max(2, Math.floor(62 / fontSize))
 
   const spin = () => {
     if (spinning) return
@@ -67,28 +69,34 @@ export default function Wheel({ names }: { names: string[] }) {
               <path key={i} d={slicePath(i, n)} fill={COLORS[i % COLORS.length]} stroke="#fff" strokeWidth="1.5" />
             ))
           )}
-          {n <= MAX_LABELS &&
-            names.map((name, i) => {
-              const angle = (i + 0.5) * seg
-              return (
-                <text
-                  key={i}
-                  x="100"
-                  y="22"
-                  textAnchor="middle"
-                  fontSize="11"
-                  fontWeight="700"
-                  fill="#5a3a44"
-                  transform={`rotate(${angle} 100 100)`}
-                >
-                  {name.length > 5 ? `${name.slice(0, 5)}…` : name}
-                </text>
-              )
-            })}
-          <circle cx="100" cy="100" r="10" fill="#fff" stroke="#e85d85" strokeWidth="3" />
+          {names.map((name, i) => {
+            const angle = (i + 0.5) * seg - 90
+            const label = name.length > maxChars ? `${name.slice(0, maxChars - 1)}…` : name
+            return (
+              <text
+                key={i}
+                x="190"
+                y="100"
+                textAnchor="end"
+                dominantBaseline="central"
+                fontSize={fontSize}
+                fontWeight="700"
+                fill="#5a3a44"
+                transform={`rotate(${angle} 100 100)`}
+              >
+                {label}
+              </text>
+            )
+          })}
+          {Array.from({ length: 24 }, (_, i) => {
+            const [x, y] = polar(i * 15, 93.5)
+            return <circle key={i} cx={x} cy={y} r="1.3" fill="#fff" opacity=".9" />
+          })}
+          <circle cx="100" cy="100" r="13" fill="#fff" stroke="#e85d85" strokeWidth="3" />
+          <text x="100" y="100" textAnchor="middle" dominantBaseline="central" fontSize="13">🐾</text>
         </svg>
       </div>
-      {n > MAX_LABELS && <p className="hint">名單較多，轉盤不顯示名字，結果見下方</p>}
+      {n > 60 && <p className="hint">人數很多，轉盤上的字會比較小，結果見下方</p>}
       <div className="balls" aria-live="polite">
         {winner && <span className="ball big">🎉 {winner}</span>}
       </div>
