@@ -10,7 +10,8 @@ import { createBingoOrder, drawMany } from './lib/draw'
 import Wheel from './components/Wheel'
 import Gacha from './components/Gacha'
 import Poke from './components/Poke'
-import Cat, { CATS } from './components/Cat'
+import NumberField from './components/NumberField'
+import Cat, { CATS, WHITE_CAT, BLACK_CAT } from './components/Cat'
 import Decor from './components/Decor'
 
 type DrawMode = 'bingo' | 'multi' | 'wheel' | 'gacha' | 'poke'
@@ -55,7 +56,6 @@ function App() {
 
   const n = result.ok ? result.names.length : 1
   const num = Math.min(n, Math.max(1, Math.floor(Number(count)) || 1))
-  const step = (d: number) => setCount(String(Math.min(n, Math.max(1, num + d))))
 
   const update = (patch: Partial<RosterInput>) =>
     setInput((prev) => ({ ...prev, ...patch }))
@@ -69,9 +69,9 @@ function App() {
     <main className="home">
       <Decor />
       <header className="hero">
-        <Cat style={1} />
+        <Cat style={WHITE_CAT} />
         <h1 className="title">✨ 可愛抽獎 ✨</h1>
-        <Cat style={2} flip />
+        <Cat style={BLACK_CAT} flip />
       </header>
 
       <div className="layout">
@@ -93,24 +93,14 @@ function App() {
 
         {input.mode === 'range' ? (
           <div className="range">
-            <label>
-              從
-              <input
-                type="number"
-                inputMode="numeric"
-                value={input.start}
-                onChange={(e) => update({ start: e.target.value })}
-              />
-            </label>
-            <label>
-              到
-              <input
-                type="number"
-                inputMode="numeric"
-                value={input.end}
-                onChange={(e) => update({ end: e.target.value })}
-              />
-            </label>
+            <div className="field">
+              <span>從</span>
+              <NumberField label="起始數字" value={input.start} onChange={(v) => update({ start: v })} />
+            </div>
+            <div className="field">
+              <span>到</span>
+              <NumberField label="結束數字" value={input.end} onChange={(v) => update({ end: v })} />
+            </div>
           </div>
         ) : (
           <textarea
@@ -155,7 +145,7 @@ function App() {
             <>
               <div className="balls">
                 {bingo?.order.slice(0, bingo.opened).map((n, i) => (
-                  <span key={i} className="ball">{n}</span>
+                  <span key={i} className="ball bingo"><span className="ball-num">{n}</span></span>
                 ))}
               </div>
               <div className="actions">
@@ -176,23 +166,7 @@ function App() {
             <div className="multi">
               <div className="stepper">
                 <span className="stepper-label">抽出人數</span>
-                <div className="stepper-ctl">
-                  <button type="button" aria-label="減少" onClick={() => step(-1)} disabled={num <= 1}>
-                    −
-                  </button>
-                  <input
-                    type="number"
-                    inputMode="numeric"
-                    min={1}
-                    max={n}
-                    value={count}
-                    aria-label="抽出人數"
-                    onChange={(e) => setCount(e.target.value)}
-                  />
-                  <button type="button" aria-label="增加" onClick={() => step(1)} disabled={num >= n}>
-                    ＋
-                  </button>
-                </div>
+                <NumberField label="抽出人數" value={count} onChange={setCount} min={1} max={n} />
                 <span className="hint">最多 {n} 位</span>
               </div>
               <div className="balls multi-result" aria-live="polite">

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { randomInt } from '../lib/random'
+import History from './History'
 
 const CAPSULES = ['#ff8fab', '#ffd166', '#8fcf9e', '#7ec8e3', '#c9a7ec', '#ffb86b']
 const INK = '#5a3a44'
@@ -90,28 +91,30 @@ export default function Gacha({ names }: { names: string[] }) {
   const lastColor = last && !shaking ? CAPSULES[(drawn.length - 1) % CAPSULES.length] : undefined
 
   return (
-    <>
-      <div className={shaking ? 'gacha shaking' : 'gacha'}>
-        <Machine count={remaining.length} lastColor={lastColor} />
-      </div>
-      <div className="balls" aria-live="polite">
-        {last && !shaking && <span className="ball big">🥚 {last}</span>}
-      </div>
-      {drawn.length > 1 && (
-        <div className="balls">
-          {drawn.slice(0, -1).map((n) => (
-            <span key={n} className="ball small">{n}</span>
-          ))}
+    <div className="split">
+      <div className="split-visual">
+        <div className={shaking ? 'gacha shaking' : 'gacha'}>
+          <Machine count={remaining.length} lastColor={lastColor} />
         </div>
-      )}
-      <div className="actions">
-        <button className="btn" onClick={turn} disabled={shaking || remaining.length === 0}>
-          {remaining.length === 0 ? '扭蛋扭完了' : shaking ? '喀啦喀啦…' : '🥚 扭一顆'}
-        </button>
-        <button className="btn ghost" onClick={() => setDrawn([])} disabled={shaking}>
-          重來
-        </button>
       </div>
-    </>
+      <div className="split-side">
+        <div className="balls result-slot" aria-live="polite">
+          {last && !shaking ? (
+            <span className="ball big">🥚 {last}</span>
+          ) : (
+            <span className="hint">轉動旋鈕，扭出一顆 🥚</span>
+          )}
+        </div>
+        <div className="actions">
+          <button className="btn" onClick={turn} disabled={shaking || remaining.length === 0}>
+            {remaining.length === 0 ? '扭蛋扭完了' : shaking ? '喀啦喀啦…' : '🥚 扭一顆'}
+          </button>
+          <button className="btn ghost" onClick={() => setDrawn([])} disabled={shaking}>
+            重來
+          </button>
+        </div>
+        <History items={drawn} title="📜 扭出紀錄" />
+      </div>
+    </div>
   )
 }
