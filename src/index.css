@@ -305,3 +305,17 @@ textarea:focus,
     animation: none;
   }
 }
+
+.cat {
+  width: 6rem;
+  height: auto;
+  animation: cat-bob 2.4s ease-in-out infinite;
+}
+
+@keyframes cat-bob {
+  50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat { animation: none; }
+}
