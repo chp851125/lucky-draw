@@ -48,29 +48,3 @@ export function parseRoster(input: RosterInput): ParseResult {
   }
   return { ok: true, names, duplicates: lines.length - names.length }
 }
-
-const KEY = 'lucky-draw:roster-input'
-
-export function loadInput(): RosterInput {
-  try {
-    const raw = localStorage.getItem(KEY)
-    if (!raw) return defaultInput
-    const v = JSON.parse(raw) as Partial<RosterInput>
-    return {
-      mode: v.mode === 'text' ? 'text' : 'range',
-      start: typeof v.start === 'string' ? v.start : defaultInput.start,
-      end: typeof v.end === 'string' ? v.end : defaultInput.end,
-      text: typeof v.text === 'string' ? v.text : '',
-    }
-  } catch {
-    return defaultInput
-  }
-}
-
-export function saveInput(input: RosterInput): void {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(input))
-  } catch {
-    // 儲存失敗（私密模式或空間已滿）時忽略
-  }
-}
