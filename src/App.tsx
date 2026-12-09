@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
+import { useCallback, useMemo, useRef, useState, type PointerEvent } from 'react'
 import {
-  loadInput,
+  defaultInput,
   parseRoster,
-  saveInput,
   type RosterInput,
   type RosterMode,
 } from './lib/roster'
@@ -27,10 +26,8 @@ const drawTabs: { mode: DrawMode; label: string }[] = [
 ]
 
 function App() {
-  const [input, setInput] = useState<RosterInput>(loadInput)
+  const [input, setInput] = useState<RosterInput>(defaultInput)
   const result = useMemo(() => parseRoster(input), [input])
-
-  useEffect(() => saveInput(input), [input])
 
   const [drawMode, setDrawMode] = useState<DrawMode>('bingo')
   // 狀態綁定名單內容：名單改變後，舊的開號順序與結果自動作廢

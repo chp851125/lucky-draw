@@ -3,7 +3,7 @@
 可愛風的純前端抽獎程式（Vite + React + TypeScript），部署於 GitHub Pages：<https://chp851125.github.io/lucky-draw/>
 
 ## 功能
-- 名單輸入：數字範圍或文字名單（自動去除空白與重複），內容存在瀏覽器 localStorage
+- 名單輸入：數字範圍或文字名單（自動去除空白與重複）
 - 抽獎方式：賓果開號、一次抽多名、轉盤、扭蛋、戳戳樂
 - 亂數一律使用 `crypto.getRandomValues`，並以拒絕取樣避免取模偏差
 

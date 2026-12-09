@@ -15,6 +15,6 @@
 - 抽獎程式：Vite + React + TypeScript，純前端，部署到 GitHub Pages
 - 規劃功能：名單輸入（數字範圍／文字名單）、賓果開號、一次抽多名、轉盤、扭蛋、戳戳樂
 - 抽籤亂數一律用 `crypto.getRandomValues`，並避免取模偏差
-- 資料存 localStorage
+- 不使用 localStorage 或任何持久化儲存，重新整理即重置
 - 風格：可愛風，水果用 Emoji＋CSS，貓咪用簡單的原創 SVG；不使用任何既有版權角色
 - repo 是公開的，不可把真實姓名名單寫進程式或提交
